@@ -103,7 +103,7 @@ def parse_json_data_with_filter(json_file):
             else:
                 print(f"File '{CSV_FILE}' found. Updating data ...")
 
-            print(f"Filtering enabled by column: '{COLUMN_TO_FILTER}' (JSON key: '{FILTER_KEY}')")
+            #print(f"Filtering enabled by column: '{COLUMN_TO_FILTER}' (JSON key: '{FILTER_KEY}')")
 
             for block in blocks:
                 # Фильтр: Skipped > 0 означает 'Yes'
@@ -126,8 +126,7 @@ def parse_json_data_with_filter(json_file):
                     rows_written += 1
 
         print(f"Parsing is done.")
-        print(f"Added {rows_written} lines, where '{COLUMN_TO_FILTER}' == '{VALUE_TO_MATCH}'.")
-        print(f"Data saved in {CSV_FILE}")
+        print(f"Added {rows_written} lines. Data saved in {CSV_FILE}")
 
         # После успешного парсинга удаляем JSON-файл
         try:
@@ -136,13 +135,8 @@ def parse_json_data_with_filter(json_file):
         except OSError as e:
             print(f"Could not remove {json_file}: {e}")
 
-
-    except FileNotFoundError:
-        print(f"Ошибка: Файл {json_file} не найден (возможно, не был скачан).")
-    except json.JSONDecodeError:
-        print(f"Ошибка: Файл {json_file} недействителен (JSON).")
     except Exception as e:
-        print(f"Произошла ошибка: {e}")
+        print(f"{e}")
 
 
 def main():
